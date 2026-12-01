@@ -1,14 +1,17 @@
 <%args>
 $article
-$https
+$https => 1
 </%args>
+% # Gravatar is always served over HTTPS, so request it that way regardless of
+% # whether the calendar itself is https. $https is still accepted from callers
+% # but no longer changes the URL.
 <div id='author'>
-<img alt='Gravatar Image' style='vertical-align:middle' src=<% Gravatar::URL::gravatar_url(
+<img alt='Gravatar Image' style='vertical-align:middle' src="<% Gravatar::URL::gravatar_url(
   email  => $article->author_email,
   rating => 'g',
   size   => 80,
   default => 'retro',
-  https => $https,
-) %> />
+  https => 1,
+) |h %>" />
 This article contributed by: <% $article->author |h %>
 </div>
